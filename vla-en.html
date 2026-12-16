@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>VLA Post-Training for Plug Removal and Insertion · Cheng Lei</title>
+  <meta name="description" content="Supervised fine-tuning of π₀.₅ and online reinforcement learning with an RL Token for plug removal and insertion on a Piper X arm, with experimental results and a video.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=20261019-bilingual">
+  <link rel="alternate" hreflang="zh-CN" href="vla.html">
+  <link rel="alternate" hreflang="en" href="vla-en.html">
+</head>
+<body>
+  <header>
+    <nav>
+      <a class="brand" href="index-en.html">Cheng Lei</a>
+      <div class="navlinks">
+        <a href="index-en.html#projects">Projects</a>
+        <a href="index-en.html#about">About / Contact</a>
+        <div class="language-switch" role="group" aria-label="Language">
+          <a href="vla.html" lang="zh-CN" hreflang="zh-CN">中文</a>
+          <span aria-hidden="true">/</span>
+          <a href="vla-en.html" lang="en" hreflang="en" aria-current="page">EN</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap detailpage">
+    <a class="back" href="index-en.html#projects">← Back to all projects</a>
+    <section class="projectintro">
+      <div class="detailhero">
+        <h1>VLA Post-Training for Plug Removal and Insertion</h1>
+        <p class="lead">A Piper X arm removes a two-pin plug from one socket and inserts it into another. After supervised fine-tuning (SFT) of π<sub>0.5</sub> with RLinf, I refined the policy using feedback from real robot trials. The success rate for the full task rose from 15% to 80%.</p>
+      </div>
+      <img class="detailcover" src="vla.jpg" alt="Piper X holding a two-pin plug between the original and target sockets">
+    </section>
+    <section class="detailsection">
+      <h2>Objectives &amp; Role</h2>
+      <div>
+        <p><span class="task-label">Challenge.</span> The fine-tuned policy reliably grasped and removed the plug. Most failures occurred during insertion, when even a slight misalignment between the pins and the socket caused the plug to tilt as the arm pressed down.</p>
+        <p><strong>My role.</strong> I collected demonstrations on the robot, adapted the action representation, and jointly fine-tuned π<sub>0.5</sub> and the RL Token module. I then ran online reinforcement learning (RLT) and compared both policies on the Piper X.</p>
+      </div>
+    </section>
+    <section class="detailsection flowsection">
+      <h2>System Pipeline</h2>
+      <ol class="flow">
+        <li>Wrist image / instruction / robot state</li>
+        <li>π<sub>0.5</sub> inference</li>
+        <li>RL Token and reference actions</li>
+        <li>Refined action chunk</li>
+        <li>Robot execution</li>
+      </ol>
+    </section>
+    <section class="detailsection">
+      <h2>Algorithms &amp; Implementation</h2>
+      <div>
+        <div class="step">
+          <h3>Action Representation</h3>
+          <p>I extracted flange poses from <strong>100 real robot demonstrations</strong> and expressed future poses in the current flange frame. Each <strong>10-dimensional action label</strong> combines a 3D relative translation, a 6D rotation representation, and the absolute gripper opening.</p>
+        </div>
+        <div class="step">
+          <h3>Full-Parameter Supervised Fine-Tuning of π<sub>0.5</sub></h3>
+          <p>I jointly trained π<sub>0.5</sub> and the RL Token module using wrist-camera RGB images, language instructions, and proprioceptive state. The model predicts a <strong>20-step reference action chunk</strong>, while the RL Token module compresses visual and language features into a state representation for the RL policy.</p>
+        </div>
+        <div class="step">
+          <h3>Online Reinforcement Learning with an RL Token</h3>
+          <p>I froze the fine-tuned model and trained a lightweight actor–critic using the RL Token, proprioceptive state, and reference action chunk. The critic learns action values from real robot returns. The actor’s <strong>BC + Q objective</strong> maximizes predicted action values while a behavior cloning loss penalizes deviations from the SFT policy’s reference actions.</p>
+        </div>
+      </div>
+    </section>
+    <section class="detailsection">
+      <h2>Validation &amp; Results</h2>
+      <div>
+        <p>I ran 20 trials per policy, timing each trial from before plug removal until the arm returned to its starting position after insertion. Success required fully seating the plug in the target socket. Trials that exceeded 60 seconds counted as timeouts.</p>
+        <p>RLT raised the full-task success rate from <strong>15% (3/20)</strong> to <strong>80% (16/20)</strong>, a gain of <strong>65 percentage points</strong>.</p>
+      </div>
+    </section>
+    <section class="detailsection video-section">
+      <h2>Experiment Video</h2>
+      <div style="width:100%;max-width:clamp(280px,45vh,420px);margin-inline:auto">
+        <figure class="comparison-video">
+          <video controls playsinline preload="metadata" poster="vla-demo.jpg" aria-label="Piper X removing, transferring, and inserting a two-pin plug" style="aspect-ratio:9/16">
+            <source src="vla-demo.mp4" type="video/mp4">
+            Your browser does not support video playback. <a href="vla-demo.mp4">Download the video</a>.
+          </video>
+          <figcaption>Piper X plug removal and insertion · π<sub>0.5</sub> SFT + RLT</figcaption>
+        </figure>
+      </div>
+    </section>
+    <div class="next">
+      <a href="index-en.html#projects">← All projects</a>
+      <a href="rei-en.html">End-to-End Quadrotor Trajectory Planning →</a>
+    </div>
+  </main>
+  <footer><div class="wrap footerline"><span>© 2026 Cheng Lei</span><span>Robotics / Planning / Control</span></div></footer>
+</body>
+</html>
