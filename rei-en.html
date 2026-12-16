@@ -1,4 +1,124 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>End-to-End Quadrotor Trajectory Planning · Cheng Lei</title><meta name="description" content="End-to-end quadrotor trajectory planning: objectives, personal contributions, algorithm implementation, and validation results."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261019-bilingual"><link rel="alternate" hreflang="zh-CN" href="rei.html"><link rel="alternate" hreflang="en" href="rei-en.html"></head><body><header><nav><a class="brand" href="index-en.html">Cheng Lei</a><div class="navlinks"><a href="index-en.html#projects">Projects</a><a href="index-en.html#about">About / Contact</a><div class="language-switch" role="group" aria-label="Language"><a href="rei.html" lang="zh-CN" hreflang="zh-CN">中文</a><span aria-hidden="true">/</span><a href="rei-en.html" lang="en" hreflang="en" aria-current="page">EN</a></div></div></nav></header><main class="wrap detailpage"><a class="back" href="index-en.html#projects">← Back to all projects</a><section class="projectintro"><div class="detailhero"><h1>End-to-End Quadrotor Trajectory Planning</h1><p class="lead">An end-to-end local trajectory planner for obstacle-rich environments that fuses depth vision, UAV states, and a reference path to generate continuous trajectories in a single network inference. Differentiable training, reinforcement learning fine-tuning, and accelerated onboard inference support validation from algorithm development through high-speed flight experiments.</p></div><img class="detailcover" src="rei.jpg" alt="Outdoor quadrotor flight experiment in an obstacle-rich environment"></section><section class="detailsection"><h2>Objectives &amp; Role</h2><div><p><span class="task-label">Project objective: </span>This project investigates deep learning-based local trajectory planning for quadrotors. A reference path serves as a planning condition and is jointly encoded with depth images and UAV states. After the planner predicts trajectory parameters, MINCO reconstructs a continuous trajectory. Training uses trajectory costs for differentiable optimization, followed by reinforcement learning fine-tuning to improve transition smoothness during continuous replanning.</p><p><strong>My role: </strong>As first author, I was responsible for designing the multimodal trajectory planner, developing the differentiable trajectory training pipeline, building the Isaac Sim / Isaac Lab training environment, and fine-tuning the policy with PPO. My work also included onboard deployment on Jetson Orin NX, TensorRT inference acceleration, and real-world flight validation.</p></div></section><section class="detailsection flowsection"><h2>System Pipeline</h2><ol class="flow"><li>Depth / state / reference path</li><li>Multimodal feature fusion</li><li>Trajectory parameter prediction</li><li>MINCO trajectory reconstruction</li><li>Onboard inference and execution</li></ol></section><section class="detailsection"><h2>Algorithms &amp; Implementation</h2><div><div class="step"><h3>Fusion of Vision, State, and Reference Path</h3><p>ResNet-18 extracts features from depth images, while cross-attention fuses UAV states and reference path information into a multimodal representation for local planning. A single forward pass outputs 22 parameters that define four quintic MINCO trajectory segments, connecting environment perception, path conditioning, and continuous trajectory generation in one planning pipeline.</p></div><div class="step"><h3>Differentiable Training Driven by Trajectory Costs</h3><p>The training pipeline uses collision, smoothness, and motion-constraint costs. MINCO trajectory reconstruction propagates cost gradients back to the network parameters. This training stage does not require sampling from closed-loop dynamics simulation; instead, the planning policy is updated from the geometric and motion properties of the predicted trajectories.</p></div><div class="step"><h3>Reinforcement Learning for Smooth Replanning Transitions</h3><p>An Isaac Sim / Isaac Lab training environment is built to address smoothness at trajectory handoffs during continuous replanning. With the vision and path encoders frozen, PPO fine-tunes the attention module and trajectory prediction head, concentrating updates on information fusion and trajectory output. Improvements are evaluated using jerk and snap discontinuities at trajectory handoffs.</p></div><div class="step"><h3>Onboard Deployment and High-Speed Flight Validation</h3><p>The planning network is deployed on Jetson Orin NX with TensorRT inference acceleration and validated in high-speed quadrotor flights through obstacle-rich environments. This stage connects network inference, trajectory generation, and physical flight execution to evaluate the learning-based planner on an onboard computing platform.</p></div></div></section><section class="detailsection"><h2>Validation &amp; Results</h2><div><p><strong>Training and deployment: </strong>The network converges within 60 minutes on an RTX 5060 with 8 GB of VRAM. With TensorRT acceleration, average network inference time on Jetson Orin NX is <strong>3.27 ms</strong>, with a maximum flight speed of <strong>5m/s</strong> in complex environments.</p><p><strong>Trajectory transitions: </strong>After PPO fine-tuning, jerk discontinuity at replanning handoffs decreases from 4.578 to 2.681 m/s³ (a reduction of <strong>41.4%</strong>), and snap discontinuity decreases from 27.328 to 17.389 m/s⁴ (a reduction of <strong>36.4%</strong>), improving trajectory transition smoothness.</p><p><strong>Publication status: </strong>First author; under review for ICRA 2027.</p></div></section><section class="detailsection video-section"><h2>Experiment Videos</h2><div class="flight-video-list"><figure class="flight-video"><video controls playsinline preload="metadata" poster="rei-flight-1.jpg" aria-label="Quadrotor flight 1 · Synchronized RViz and depth views"><source src="rei-flight-1.mp4" type="video/mp4">Your browser does not support video playback. <a href="rei-flight-1.mp4">Download video</a>.</video><figcaption>Flight 1 · Top left: RViz visualization · Top right: depth image</figcaption></figure><figure class="flight-video"><video controls playsinline preload="metadata" poster="rei-flight-2.jpg" aria-label="Quadrotor flight 2 · Synchronized RViz and depth views"><source src="rei-flight-2.mp4" type="video/mp4">Your browser does not support video playback. <a href="rei-flight-2.mp4">Download video</a>.</video><figcaption>Flight 2 · Top left: RViz visualization · Top right: depth image</figcaption></figure><figure class="flight-video"><video controls playsinline preload="metadata" poster="rei-flight-3.jpg" aria-label="Quadrotor flight 3 · Synchronized RViz and depth views"><source src="rei-flight-3.mp4" type="video/mp4">Your browser does not support video playback. <a href="rei-flight-3.mp4">Download video</a>.</video><figcaption>Flight 3 · Top left: RViz visualization · Top right: depth image</figcaption></figure></div></section><div class="next"><a href="index-en.html#projects">← All projects</a><a href="nmpc-en.html">NMPC-Based Planning and Control for Aerial Load Transport →</a></div></main><footer><div class="wrap footerline"><span>© 2026 Cheng Lei</span><span>Robotics / Planning / Control</span></div></footer></body></html>
-
-
-
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>End-to-End Quadrotor Trajectory Planning · Cheng Lei</title>
+    <meta content="End-to-end quadrotor trajectory planning: objectives, personal contributions, algorithm implementation, and validation results." name="description">
+    <link href="favicon.svg" rel="icon" type="image/svg+xml">
+    <link href="style.css?v=20261216" rel="stylesheet">
+    <link href="rei.html" hreflang="zh-CN" rel="alternate">
+    <link href="rei-en.html" hreflang="en" rel="alternate">
+  </head>
+  <body class="project-page rei">
+    <header>
+      <nav>
+        <a class="brand" href="index-en.html">Cheng Lei</a>
+        <div class="navlinks">
+          <a href="index-en.html#projects">Projects</a>
+          <a href="index-en.html#about">About / Contact</a>
+          <div aria-label="Language" class="language-switch" role="group">
+            <a href="rei.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+            <span aria-hidden="true">/</span>
+            <a aria-current="page" href="rei-en.html" hreflang="en" lang="en">EN</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="wrap detailpage">
+      <a class="back" href="index-en.html#projects">← Back to all projects</a>
+      <section class="projectintro">
+        <div class="detailhero">
+          <h1>End-to-End Quadrotor Trajectory Planning</h1>
+          <p class="lead">An end-to-end local trajectory planner for obstacle-rich environments that fuses depth vision, UAV states, and a reference path to generate continuous trajectories in a single network inference. Differentiable training, reinforcement learning fine-tuning, and accelerated onboard inference support validation from algorithm development through high-speed flight experiments.</p>
+        </div>
+        <a aria-label="Experiment Videos" class="media-link" href="#demo">
+          <img alt="Outdoor quadrotor flight experiment in an obstacle-rich environment" class="detailcover" src="rei.jpg">
+          <span aria-hidden="true" class="play"></span>
+        </a>
+      </section>
+      <section class="detailsection role">
+        <h2>Objectives &amp; Role</h2>
+        <div>
+          <p><span class="task-label">Project objective: </span>This project investigates deep learning-based local trajectory planning for quadrotors. A reference path serves as a planning condition and is jointly encoded with depth images and UAV states. After the planner predicts trajectory parameters, MINCO reconstructs a continuous trajectory. Training uses trajectory costs for differentiable optimization, followed by reinforcement learning fine-tuning to improve transition smoothness during continuous replanning.</p>
+          <p><strong>My role: </strong>As first author, I was responsible for designing the multimodal trajectory planner, developing the differentiable trajectory training pipeline, building the Isaac Sim / Isaac Lab training environment, and fine-tuning the policy with PPO. My work also included onboard deployment on Jetson Orin NX, TensorRT inference acceleration, and real-world flight validation.</p>
+        </div>
+      </section>
+      <section class="detailsection flowsection">
+        <h2>System Pipeline</h2>
+        <ol class="flow">
+          <li>Depth / state / reference path</li>
+          <li>Multimodal feature fusion</li>
+          <li>Trajectory parameter prediction</li>
+          <li>MINCO trajectory reconstruction</li>
+          <li>Onboard inference and execution</li>
+        </ol>
+      </section>
+      <section class="detailsection methods">
+        <h2>Algorithms &amp; Implementation</h2>
+        <div>
+          <div class="step">
+            <h3>Fusion of Vision, State, and Reference Path</h3>
+            <p>ResNet-18 extracts features from depth images, while cross-attention fuses UAV states and reference path information into a multimodal representation for local planning. A single forward pass outputs 22 parameters that define four quintic MINCO trajectory segments, connecting environment perception, path conditioning, and continuous trajectory generation in one planning pipeline.</p>
+          </div>
+          <div class="step">
+            <h3>Differentiable Training Driven by Trajectory Costs</h3>
+            <p>The training pipeline uses collision, smoothness, and motion-constraint costs. MINCO trajectory reconstruction propagates cost gradients back to the network parameters. This training stage does not require sampling from closed-loop dynamics simulation; instead, the planning policy is updated from the geometric and motion properties of the predicted trajectories.</p>
+          </div>
+          <div class="step">
+            <h3>Reinforcement Learning for Smooth Replanning Transitions</h3>
+            <p>An Isaac Sim / Isaac Lab training environment is built to address smoothness at trajectory handoffs during continuous replanning. With the vision and path encoders frozen, PPO fine-tunes the attention module and trajectory prediction head, concentrating updates on information fusion and trajectory output. Improvements are evaluated using jerk and snap discontinuities at trajectory handoffs.</p>
+          </div>
+          <div class="step">
+            <h3>Onboard Deployment and High-Speed Flight Validation</h3>
+            <p>The planning network is deployed on Jetson Orin NX with TensorRT inference acceleration and validated in high-speed quadrotor flights through obstacle-rich environments. This stage connects network inference, trajectory generation, and physical flight execution to evaluate the learning-based planner on an onboard computing platform.</p>
+          </div>
+        </div>
+      </section>
+      <section class="detailsection results">
+        <h2>Validation &amp; Results</h2>
+        <div>
+          <p><strong>Training and deployment: </strong>The network converges within 60 minutes on an RTX 5060 with 8 GB of VRAM. With TensorRT acceleration, average network inference time on Jetson Orin NX is <strong class="metric">3.27 ms</strong>, with a maximum flight speed of <strong class="metric">5m/s</strong> in complex environments.</p>
+          <p><strong>Trajectory transitions: </strong>After PPO fine-tuning, jerk discontinuity at replanning handoffs decreases from 4.578 to 2.681 m/s³ (a reduction of <strong class="metric">41.4%</strong>), and snap discontinuity decreases from 27.328 to 17.389 m/s⁴ (a reduction of <strong class="metric">36.4%</strong>), improving trajectory transition smoothness.</p>
+          <p><strong>Publication status: </strong>First author; under review for ICRA 2027.</p>
+        </div>
+      </section>
+      <section class="detailsection video-section" id="demo">
+        <h2>Experiment Videos</h2>
+        <div class="flight-video-list">
+          <figure class="flight-video">
+            <video aria-label="Quadrotor flight 1 · Synchronized RViz and depth views" controls playsinline poster="rei-flight-1.jpg" preload="metadata">
+              <source src="rei-flight-1.mp4" type="video/mp4">
+              Your browser does not support video playback. <a href="rei-flight-1.mp4">Download video</a>.
+            </video>
+            <figcaption>Flight 1 · Top left: RViz visualization · Top right: depth image</figcaption>
+          </figure>
+          <figure class="flight-video">
+            <video aria-label="Quadrotor flight 2 · Synchronized RViz and depth views" controls playsinline poster="rei-flight-2.jpg" preload="metadata">
+              <source src="rei-flight-2.mp4" type="video/mp4">
+              Your browser does not support video playback. <a href="rei-flight-2.mp4">Download video</a>.
+            </video>
+            <figcaption>Flight 2 · Top left: RViz visualization · Top right: depth image</figcaption>
+          </figure>
+          <figure class="flight-video">
+            <video aria-label="Quadrotor flight 3 · Synchronized RViz and depth views" controls playsinline poster="rei-flight-3.jpg" preload="metadata">
+              <source src="rei-flight-3.mp4" type="video/mp4">
+              Your browser does not support video playback. <a href="rei-flight-3.mp4">Download video</a>.
+            </video>
+            <figcaption>Flight 3 · Top left: RViz visualization · Top right: depth image</figcaption>
+          </figure>
+        </div>
+      </section>
+      <div class="next">
+        <a href="index-en.html#projects">← All projects</a>
+        <a href="nmpc-en.html">NMPC-Based Planning and Control for Aerial Load Transport →</a>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap footerline">
+        <span>© 2026 Cheng Lei</span>
+        <span>Robotics / Planning / Control</span>
+      </div>
+    </footer>
+  </body>
+</html>

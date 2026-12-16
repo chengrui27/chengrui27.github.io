@@ -1,3 +1,99 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RoboMaster UAV Autonomous Navigation · Cheng Lei</title><meta name="description" content="RoboMaster UAV autonomous navigation: objectives, personal contributions, and algorithm implementation."><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=20261019-bilingual"><link rel="alternate" hreflang="zh-CN" href="rmua.html"><link rel="alternate" hreflang="en" href="rmua-en.html"></head><body><header><nav><a class="brand" href="index-en.html">Cheng Lei</a><div class="navlinks"><a href="index-en.html#projects">Projects</a><a href="index-en.html#about">About / Contact</a><div class="language-switch" role="group" aria-label="Language"><a href="rmua.html" lang="zh-CN" hreflang="zh-CN">中文</a><span aria-hidden="true">/</span><a href="rmua-en.html" lang="en" hreflang="en" aria-current="page">EN</a></div></div></nav></header><main class="wrap detailpage"><a class="back" href="index-en.html#projects">← Back to all projects</a><section class="projectintro"><div class="detailhero"><h1>RoboMaster UAV Autonomous Navigation</h1><p class="lead">A complete algorithm pipeline for navigation through 3D obstacles in the RoboMaster AI Challenge, covering local occupancy mapping, initial path search, convex flight corridors, trajectory optimization, and attitude control. The system supports local replanning and trajectory tracking under motion constraints.</p></div><img class="detailcover" src="rmua.jpg" alt="RoboMaster UAV autonomous navigation project"></section><section class="detailsection"><h2>Objectives &amp; Role</h2><div><p><strong>Project objective: </strong>This project addresses autonomous UAV navigation in obstacle-rich environments, enabling high-speed flight through a race course while avoiding obstacles. It follows a hierarchical pipeline of path search, corridor construction, trajectory optimization, and trajectory tracking.</p><p><strong>My role: </strong>I developed and tested the <strong>complete pipeline from mapping and front-end search to local trajectory planning and tracking</strong>: integrating ROG-Map and OMPL for mapping and path search, generating and simplifying convex polyhedral flight corridors, jointly optimizing trajectory shape and timing with MINCO and L-BFGS, and implementing a controller that combines cascaded position and velocity feedback with acceleration feedforward.</p></div></section><section class="detailsection flowsection"><h2>System Pipeline</h2><ol class="flow"><li>Local occupancy map</li><li>Initial path search</li><li>Convex flight corridor</li><li>Trajectory and timing optimization</li><li>Attitude / thrust control</li></ol></section><section class="detailsection"><h2>Algorithms &amp; Implementation</h2><div><div class="step"><h3>3D Environment Representation and Initial Path Search</h3><p>ROG-Map builds a <strong>robot-centered 3D local occupancy map</strong> to represent obstacles through occupancy information. <strong>Informed RRT*</strong> in OMPL searches for an initial path, providing a collision-free geometric reference for corridor generation and continuous trajectory optimization.</p></div><div class="step"><h3>Convex Polyhedral Flight Corridor Generation</h3><p>The <strong>FIRI</strong> algorithm generates convex polyhedral flight corridors and removes redundant polyhedra. The corridors organize free space into geometric constraint regions for continuous trajectory optimization, allowing the optimizer to account for both path shape and obstacle boundaries. To reduce corridor construction time, the map representation is extended from 3D to 4D. The additional dimension marks inflated voxels, treating them as obstacle surface voxels for corridor construction. This significantly accelerates corridor generation without increasing mapping time. For a flight corridor with four 6 m segments, average construction time decreases from <strong>24.72 ms</strong> to <strong>7.16 ms</strong> (a reduction of <strong>approximately 70%</strong>).</p></div><div class="step"><h3>MINCO Trajectories and Joint Spatiotemporal Optimization</h3><p>Continuous trajectories are represented using MINCO, with <strong>L-BFGS jointly optimizing trajectory shape and segment durations</strong>. The optimization accounts for flight corridor boundaries, velocity, thrust, and attitude constraints, converting geometric paths into local trajectories that meet spatial feasibility and motion requirements for replanning in cluttered environments. Average flight speed is <strong>9.12 m/s</strong>, average solve time is <strong>2.75 ms</strong>, and the solver success rate is <strong>88.7%</strong>.</p></div><div class="step"><h3>Trajectory Tracking with Feedback and Feedforward</h3><p>The tracking controller combines <strong>cascaded position and velocity feedback with acceleration feedforward</strong>. The desired thrust direction and heading determine the full desired attitude, expressed as a quaternion. Thrust is computed by projection onto the current body z-axis, connecting the planner output to the UAV's attitude and thrust control requirements.</p></div></div></section><section class="detailsection video-section"><h2>Experiment Videos</h2><div><video controls playsinline preload="metadata" poster="rmua.jpg" aria-label="RoboMaster UAV autonomous navigation demonstration" style="display:block;width:100%;height:auto"><source src="rmua-demo.mp4" type="video/mp4">Your browser does not support video playback. <a href="rmua-demo.mp4">Download demonstration video</a>.</video><p style="margin-top:8px;font-size:13px">RoboMaster UAV autonomous navigation demonstration · 60 seconds</p></div></section><div class="next"><a href="index-en.html#projects">← All projects</a><a href="vla-en.html">VLA Post-Training for Plug Removal and Insertion →</a></div></main><footer><div class="wrap footerline"><span>© 2026 Cheng Lei</span></div></footer></body></html>
-
-
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>RoboMaster UAV Autonomous Navigation · Cheng Lei</title>
+    <meta content="RoboMaster UAV autonomous navigation: objectives, personal contributions, and algorithm implementation." name="description">
+    <link href="favicon.svg" rel="icon" type="image/svg+xml">
+    <link href="style.css?v=20261216" rel="stylesheet">
+    <link href="rmua.html" hreflang="zh-CN" rel="alternate">
+    <link href="rmua-en.html" hreflang="en" rel="alternate">
+  </head>
+  <body class="project-page rmua">
+    <header>
+      <nav>
+        <a class="brand" href="index-en.html">Cheng Lei</a>
+        <div class="navlinks">
+          <a href="index-en.html#projects">Projects</a>
+          <a href="index-en.html#about">About / Contact</a>
+          <div aria-label="Language" class="language-switch" role="group">
+            <a href="rmua.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+            <span aria-hidden="true">/</span>
+            <a aria-current="page" href="rmua-en.html" hreflang="en" lang="en">EN</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="wrap detailpage">
+      <a class="back" href="index-en.html#projects">← Back to all projects</a>
+      <section class="projectintro">
+        <div class="detailhero">
+          <h1>RoboMaster UAV Autonomous Navigation</h1>
+          <p class="lead">A complete algorithm pipeline for navigation through 3D obstacles in the RoboMaster AI Challenge, covering local occupancy mapping, initial path search, convex flight corridors, trajectory optimization, and attitude control. The system supports local replanning and trajectory tracking under motion constraints.</p>
+        </div>
+        <a aria-label="Experiment Videos" class="media-link" href="#demo">
+          <img alt="RoboMaster UAV autonomous navigation project" class="detailcover" src="rmua.jpg">
+          <span aria-hidden="true" class="play"></span>
+        </a>
+      </section>
+      <section class="detailsection role">
+        <h2>Objectives &amp; Role</h2>
+        <div>
+          <p><strong>Project objective: </strong>This project addresses autonomous UAV navigation in obstacle-rich environments, enabling high-speed flight through a race course while avoiding obstacles. It follows a hierarchical pipeline of path search, corridor construction, trajectory optimization, and trajectory tracking.</p>
+          <p><strong>My role: </strong>I developed and tested the <strong>complete pipeline from mapping and front-end search to local trajectory planning and tracking</strong>: integrating ROG-Map and OMPL for mapping and path search, generating and simplifying convex polyhedral flight corridors, jointly optimizing trajectory shape and timing with MINCO and L-BFGS, and implementing a controller that combines cascaded position and velocity feedback with acceleration feedforward.</p>
+        </div>
+      </section>
+      <section class="detailsection flowsection">
+        <h2>System Pipeline</h2>
+        <ol class="flow">
+          <li>Local occupancy map</li>
+          <li>Initial path search</li>
+          <li>Convex flight corridor</li>
+          <li>Trajectory and timing optimization</li>
+          <li>Attitude / thrust control</li>
+        </ol>
+      </section>
+      <section class="detailsection methods">
+        <h2>Algorithms &amp; Implementation</h2>
+        <div>
+          <div class="step">
+            <h3>3D Environment Representation and Initial Path Search</h3>
+            <p class="paragraph">ROG-Map builds a <strong class="metric">robot-centered 3D local occupancy map</strong> to represent obstacles through occupancy information. <strong>Informed RRT*</strong> in OMPL searches for an initial path, providing a collision-free geometric reference for corridor generation and continuous trajectory optimization.</p>
+          </div>
+          <div class="step">
+            <h3>Convex Polyhedral Flight Corridor Generation</h3>
+            <p class="paragraph">The <strong>FIRI</strong> algorithm generates convex polyhedral flight corridors and removes redundant polyhedra. The corridors organize free space into geometric constraint regions for continuous trajectory optimization, allowing the optimizer to account for both path shape and obstacle boundaries. To reduce corridor construction time, the map representation is extended from 3D to 4D. The additional dimension marks inflated voxels, treating them as obstacle surface voxels for corridor construction. This significantly accelerates corridor generation without increasing mapping time. For a flight corridor with four 6 m segments, average construction time decreases from <strong class="metric">24.72 ms</strong> to <strong class="metric">7.16 ms</strong> (a reduction of <strong class="metric">approximately 70%</strong>).</p>
+          </div>
+          <div class="step">
+            <h3>MINCO Trajectories and Joint Spatiotemporal Optimization</h3>
+            <p class="paragraph">Continuous trajectories are represented using MINCO, with <strong>L-BFGS jointly optimizing trajectory shape and segment durations</strong>. The optimization accounts for flight corridor boundaries, velocity, thrust, and attitude constraints, converting geometric paths into local trajectories that meet spatial feasibility and motion requirements for replanning in cluttered environments. Average flight speed is <strong class="metric">9.12 m/s</strong>, average solve time is <strong class="metric">2.75 ms</strong>, and the solver success rate is <strong class="metric">88.7%</strong>.</p>
+          </div>
+          <div class="step">
+            <h3>Trajectory Tracking with Feedback and Feedforward</h3>
+            <p class="paragraph">The tracking controller combines <strong>cascaded position and velocity feedback with acceleration feedforward</strong>. The desired thrust direction and heading determine the full desired attitude, expressed as a quaternion. Thrust is computed by projection onto the current body z-axis, connecting the planner output to the UAV's attitude and thrust control requirements.</p>
+          </div>
+        </div>
+      </section>
+      <section class="detailsection video-section" id="demo">
+        <h2>Experiment Videos</h2>
+        <div>
+          <video aria-label="RoboMaster UAV autonomous navigation demonstration" controls playsinline poster="rmua.jpg" preload="metadata">
+            <source src="rmua-demo.mp4" type="video/mp4">
+            Your browser does not support video playback. <a href="rmua-demo.mp4">Download demonstration video</a>.
+          </video>
+          <p>RoboMaster UAV autonomous navigation demonstration · 60 seconds</p>
+        </div>
+      </section>
+      <div class="next">
+        <a href="index-en.html#projects">← All projects</a>
+        <a href="vla-en.html">VLA Post-Training for Plug Removal and Insertion →</a>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap footerline">
+        <span>© 2026 Cheng Lei</span>
+      </div>
+    </footer>
+  </body>
+</html>
