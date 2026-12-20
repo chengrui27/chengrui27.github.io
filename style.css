@@ -248,27 +248,12 @@ figcaption, .rmua .video-section p {
 .comparison-video:not(.obstacle-video) video { aspect-ratio: 8 / 5; background: transparent; }
 .comparison-video figcaption { text-align: center; }
 
-/* VLA results and portrait demo */
-.feature, .supplement {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 30%;
-  gap: 7%;
-  align-items: center;
+.portrait-video { text-align: center; }
+.portrait-video video {
+  width: min(100%, 420px, 42svh);
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
 }
-.feature { margin: 28px 0 44px; }
-.feature .projectintro { display: block; margin: 0 0 26px; }
-.feature .results { display: block; padding: 24px 0 0; }
-.feature .results h2 { padding-top: 0; margin-bottom: 15px; }
-.feature .results > div { background: transparent; padding: 0; }
-.feature .results p:last-child { background: var(--tint); padding: 17px 20px; border-radius: var(--radius); font-weight: 510; }
-.feature .video-section { border: 0; padding: 0; }
-.feature .video-section h2 { font: 600 16px/1.6 var(--ui); margin-bottom: 11px; }
-.feature .video-section video { aspect-ratio: 9 / 16; }
-.feature figcaption { font-size: 13px; line-height: 1.65; margin-top: 8px; }
-.supplement { border-top: 1px solid var(--line); padding: 33px 0; }
-.supplement .detailsection { display: block; border: 0; padding: 0; }
-.supplement h2 { margin-bottom: 13px; }
-.supplement .detailcover { aspect-ratio: 3 / 2; object-fit: cover; }
 
 /* Project navigation and footer */
 .next, .footerline { display: flex; justify-content: space-between; border-top: 1px solid var(--line); }
@@ -284,7 +269,6 @@ footer { padding: 38px 0 30px; color: var(--muted); font-size: 12px; line-height
   .project h3 { font-size: 21px; }
   .project p { font-size: 14px; }
   .detailsection { grid-template-columns: 18% minmax(0, 1fr); }
-  .feature { grid-template-columns: minmax(0, 1fr) 34%; gap: 5%; }
 }
 @media (min-width: 941px) and (max-width: 1080px) {
   .contactlink { font-size: 12.5px; }
@@ -382,14 +366,6 @@ footer { padding: 38px 0 30px; color: var(--muted); font-size: 12px; line-height
     opacity: .38;
     margin: 0;
   }
-  .supplement, .feature { grid-template-columns: minmax(0, 1fr); gap: 20px; margin: 0; }
-  .feature { padding: 20px 0 26px; }
-  .feature .projectintro { margin: 0; }
-  .feature-copy { display: contents; }
-  .feature .results { order: 3; padding-top: 21px; }
-  .feature .video-section { width: min(100%, 298px, max(232px, 33svh)); justify-self: center; }
-  .feature .video-section h2 { margin-bottom: 9px; }
-  .supplement { padding: 26px 0; }
   .comparison-grid { gap: 18px; }
   .nmpc-comparisons { gap: 21px; }
   .video-section figcaption, .rmua .video-section p { font-size: 12px; }

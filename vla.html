@@ -6,7 +6,7 @@
     <title>面向插头拔插的 VLA 后训练 · 程磊</title>
     <meta content="在 Piper X 机械臂上完成 π₀.₅ 监督微调和基于 RL Token 的在线强化学习，展示两脚插头拔插任务的策略训练、真机结果与实验视频。" name="description">
     <link href="favicon.svg" rel="icon" type="image/svg+xml">
-    <link href="style.css?v=20261216" rel="stylesheet">
+    <link href="style.css?v=20261220" rel="stylesheet">
     <link href="vla.html" hreflang="zh-CN" rel="alternate">
     <link href="vla-en.html" hreflang="en" rel="alternate">
   </head>
@@ -27,46 +27,23 @@
     </header>
     <main class="wrap detailpage">
       <a class="back" href="index.html#projects">← 返回全部项目</a>
-      <div class="feature">
-        <div class="feature-copy">
-          <section class="projectintro">
-            <div class="detailhero">
-              <h1>面向插头拔插的 <span class="unit">VLA 后训练</span></h1>
-              <p class="lead">Piper X 机械臂需要从一个插座中拔出两脚插头，再将其插入另一个插座。基于 RLinf 对 π<sub>0.5</sub> 进行监督微调（SFT），再利用真机交互反馈优化插接策略，将完整拔插成功率从 <span class="metric">15%</span> 提升至 <span class="metric">80%</span>。</p>
-            </div>
-          </section>
-          <section class="detailsection results">
-            <h2>验证与成果</h2>
-            <div>
-              <p>两种策略各进行 20 次真机测试。每次从拔出插头前开始计时，到重新插入后机械臂回位结束。插头须完全插至目标插座底部，60 秒内未完成记为超时。</p>
-              <p>经 RLT 后，完整拔插成功率由 <strong class="metric">15%（3/20）</strong>提升至 <strong class="metric">80%（16/20）</strong>，提高 <strong class="metric">65 个百分点</strong>。</p>
-            </div>
-          </section>
+      <section class="projectintro">
+        <div class="detailhero">
+          <h1><span class="unit">面向插头拔插的</span> <span class="unit">VLA 后训练</span></h1>
+          <p class="lead">Piper X 机械臂需要从一个插座中拔出两脚插头，再将其插入另一个插座。基于 RLinf 对 π<sub>0.5</sub> 进行监督微调（SFT），再利用真机交互反馈优化插接策略，将完整拔插成功率从 <span class="metric">15%</span> 提升至 <span class="metric">80%</span>。</p>
         </div>
-        <section class="detailsection video-section" id="demo">
-          <h2>实验视频</h2>
-          <div>
-            <figure class="comparison-video">
-              <video aria-label="Piper X 机械臂拔出、转移并插入两脚插头" controls playsinline poster="vla-demo.jpg" preload="metadata">
-
-                <source src="vla-demo.mp4" type="video/mp4">
-                浏览器暂不支持视频播放，<a href="vla-demo.mp4">下载演示视频</a>。
-              </video>
-              <figcaption>Piper X 真机拔插实验 · π<sub>0.5</sub> SFT＋RLT</figcaption>
-            </figure>
-          </div>
-        </section>
-      </div>
-      <div class="supplement">
-        <section class="detailsection role">
-          <h2>任务与职责</h2>
-          <div>
-            <p><span class="task-label">任务难点</span>　微调后的策略能够稳定抓取并拔出插头，失败主要集中在插入阶段。两根插脚与插孔稍有偏差，机械臂继续下压就容易使插头歪斜。</p>
-            <p><strong>个人职责</strong>　负责采集真机示范、适配机械臂动作空间、联合微调 π<sub>0.5</sub> 与 RL Token 模块，并在 Piper X 上开展在线强化学习（RLT）和策略对比实验。</p>
-          </div>
-        </section>
-        <img alt="Piper X 机械臂夹持两脚插头，从原插座移向目标插座" class="detailcover" src="vla.jpg">
-      </div>
+        <a aria-label="实验视频" class="media-link" href="#demo">
+          <img alt="Piper X 机械臂夹持两脚插头，从原插座移向目标插座" class="detailcover" src="vla.jpg">
+          <span aria-hidden="true" class="play"></span>
+        </a>
+      </section>
+      <section class="detailsection role">
+        <h2>任务与职责</h2>
+        <div>
+          <p><span class="task-label">任务难点</span>　微调后的策略能够稳定抓取并拔出插头，失败主要集中在插入阶段。两根插脚与插孔稍有偏差，机械臂继续下压就容易使插头歪斜。</p>
+          <p><strong>个人职责</strong>　负责采集真机示范、适配机械臂动作空间、联合微调 π<sub>0.5</sub> 与 RL Token 模块，并在 Piper X 上开展在线强化学习（RLT）和策略对比实验。</p>
+        </div>
+      </section>
       <section class="detailsection flowsection">
         <h2>系统流程</h2>
         <ol class="flow">
@@ -93,6 +70,23 @@
             <p>冻结微调后的模型，将 RL Token、本体状态和参考动作块输入轻量 Actor–Critic。Critic 根据真机交互回报估计动作价值。Actor 采用 <strong>BC＋Q 联合目标</strong>，通过最大化 Q 值优化插接动作，并用行为克隆损失限制输出与 SFT 参考动作的偏差。</p>
           </div>
         </div>
+      </section>
+      <section class="detailsection results">
+        <h2>验证与成果</h2>
+        <div>
+          <p>两种策略各进行 20 次真机测试。每次从拔出插头前开始计时，到重新插入后机械臂回位结束。插头须完全插至目标插座底部，60 秒内未完成记为超时。</p>
+          <p>经 RLT 后，完整拔插成功率由 <strong class="metric">15%（3/20）</strong>提升至 <strong class="metric">80%（16/20）</strong>，提高 <strong class="metric">65 个百分点</strong>。</p>
+        </div>
+      </section>
+      <section class="detailsection video-section" id="demo">
+        <h2>实验视频</h2>
+        <figure class="portrait-video">
+          <video aria-label="Piper X 机械臂拔出、转移并插入两脚插头" controls playsinline poster="vla-demo.jpg" preload="metadata">
+            <source src="vla-demo.mp4" type="video/mp4">
+            浏览器暂不支持视频播放，<a href="vla-demo.mp4">下载演示视频</a>。
+          </video>
+          <figcaption>Piper X 真机拔插实验 · π<sub>0.5</sub> SFT＋RLT</figcaption>
+        </figure>
       </section>
       <div class="next">
         <a href="index.html#projects">← 全部项目</a>
