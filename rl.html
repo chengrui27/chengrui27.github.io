@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>基于强化学习的四旋翼无人机吊运控制器 · 程磊</title>
+    <meta content="三架四旋翼共吊 500 g 负载。基于 PPO 与 GRU 训练自适应控制器，通过实飞日志校准仿真模型，并在 2 m/s 和 3 m/s 下验证机体轨迹跟踪精度。" name="description">
+    <link href="favicon.svg" rel="icon" type="image/svg+xml">
+    <link href="style.css?v=20261216" rel="stylesheet">
+    <link href="rl.html" hreflang="zh-CN" rel="alternate">
+    <link href="rl-en.html" hreflang="en" rel="alternate">
+  </head>
+  <body class="project-page rl">
+    <header>
+      <nav>
+        <a class="brand" href="index.html">程磊<span>Cheng Lei</span></a>
+        <div class="navlinks">
+          <a href="index.html#projects">项目</a>
+          <a href="index.html#about">关于 / 联系</a>
+          <div aria-label="语言" class="language-switch" role="group">
+            <a aria-current="page" href="rl.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+            <span aria-hidden="true">/</span>
+            <a href="rl-en.html" hreflang="en" lang="en">EN</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="wrap detailpage">
+      <a class="back" href="index.html#projects">← 返回全部项目</a>
+      <section class="projectintro">
+        <div class="detailhero">
+          <h1>基于强化学习的<span class="unit">四旋翼无人机吊运控制器</span></h1>
+          <p class="lead">三架四旋翼通过绳索共同吊运 500&nbsp;g 负载。控制器利用机体状态与历史控制指令感知吊载扰动，自适应调节推力和角速度，无需直接观测负载状态即可跟踪参考轨迹。</p>
+        </div>
+        <a aria-label="实验视频" class="media-link" href="#demo">
+          <img alt="三架四旋翼通过绳索共同吊运绿色负载" class="detailcover" src="rl.jpg">
+          <span aria-hidden="true" class="play"></span>
+        </a>
+      </section>
+      <section class="detailsection role">
+        <h2>任务与职责</h2>
+        <div>
+          <p><span class="task-label">任务难点</span>　转弯和加减速时，负载摆动会改变各机的受力，绳索绷紧时还会出现张力突变。推力模型与实际响应之间的偏差进一步增加了轨迹跟踪的难度。</p>
+          <p><strong>个人职责</strong>　负责基于 GRU 的控制策略设计与 PPO 训练，利用实飞日志校准仿真模型，并完成策略从仿真到实机的迁移与三机吊运飞行验证。</p>
+        </div>
+      </section>
+      <section class="detailsection flowsection">
+        <h2>系统流程</h2>
+        <ol class="flow">
+          <li>机体状态 / 上一步动作 / 参考轨迹</li>
+          <li>GRU 时序编码</li>
+          <li>总推力与三轴角速度指令</li>
+          <li>飞控执行</li>
+          <li>机体状态反馈</li>
+        </ol>
+      </section>
+      <section class="detailsection methods">
+        <h2>算法与实现</h2>
+        <div>
+          <div class="step">
+            <h3>基于 GRU 的自适应控制</h3>
+            <p>将机体线速度、角速度、重力方向及上一步控制指令输入策略网络，以前方参考点的相对位置和偏航误差描述目标轨迹。GRU 保留历史观测信息，使策略能根据机体对控制指令的实际响应，以 <strong class="metric">100&nbsp;Hz</strong> 调节总推力和三轴角速度。</p>
+          </div>
+          <div class="step">
+            <h3>基于实飞日志的系统辨识</h3>
+            <p>在 Isaac Lab 中复现 PX4 角速度内环和电机动态。利用一组实飞日志辨识机体水平阻力系数，再用另一组独立日志回放验证，校准仿真中的机体响应。</p>
+          </div>
+          <div class="step">
+            <h3>从仿真到实机（Sim2Real）</h3>
+            <p>以空载策略为起点，在吊载仿真环境中使用 PPO 微调。通过对推力增益、机体惯量及观测与控制时延进行域随机化，提高策略对模型误差与反馈延迟的鲁棒性。</p>
+          </div>
+        </div>
+      </section>
+      <section class="detailsection results">
+        <h2>验证与成果</h2>
+        <div>
+          <p><strong>仿真验证</strong>　在吊载仿真中，微调后的策略比原空载策略更准确地跟踪了参考轨迹。</p>
+          <p><strong>三机共吊实验</strong>　三架四旋翼共同吊运 500&nbsp;g 负载。在 2&nbsp;m/s（最大加速度 4.63&nbsp;m/s²）和 3&nbsp;m/s（最大加速度 8.29&nbsp;m/s²）两组工况下，机体轨迹跟踪均方根误差（RMSE）分别为 <strong class="metric">9.24&nbsp;cm</strong> 和 <strong class="metric">16.6&nbsp;cm</strong>。</p>
+        </div>
+      </section>
+      <section class="detailsection video-section" id="demo">
+        <h2>实验视频</h2>
+        <div class="flight-video-list">
+          <figure class="flight-video">
+            <video aria-label="三机共吊 500 g 负载，跟踪速度 2 m/s" controls playsinline poster="rl-2ms.jpg" preload="metadata">
+              <source src="rl-2ms.mp4" type="video/mp4">
+              浏览器暂不支持视频播放，<a href="rl-2ms.mp4">下载视频</a>。
+            </video>
+            <figcaption>三机共吊 500&nbsp;g · 2&nbsp;m/s · 机体跟踪 RMSE 9.24&nbsp;cm</figcaption>
+          </figure>
+          <figure class="flight-video">
+            <video aria-label="三机共吊 500 g 负载，跟踪速度 3 m/s" controls playsinline poster="rl-3ms.jpg" preload="metadata">
+              <source src="rl-3ms.mp4" type="video/mp4">
+              浏览器暂不支持视频播放，<a href="rl-3ms.mp4">下载视频</a>。
+            </video>
+            <figcaption>三机共吊 500&nbsp;g · 3&nbsp;m/s · 机体跟踪 RMSE 16.6&nbsp;cm</figcaption>
+          </figure>
+        </div>
+      </section>
+      <div class="next">
+        <a href="index.html#projects">← 全部项目</a>
+        <a href="nmpc.html">基于 NMPC 的无人机吊运规划与控制 →</a>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap footerline">
+        <span>© 2026 程磊 · Cheng Lei</span>
+        <span>Robotics / Planning / Control</span>
+      </div>
+    </footer>
+  </body>
+</html>

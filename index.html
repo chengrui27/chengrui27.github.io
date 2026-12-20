@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta content="width=device-width,initial-scale=1" name="viewport">
     <title>个人主页 · 程磊</title>
-    <meta content="程磊的机器人与无人机项目涵盖 VLA 后训练与机械臂插头拔插、端到端轨迹规划、NMPC 吊运控制与自主导航。" name="description">
+    <meta content="程磊的机器人与无人机项目涵盖四旋翼轨迹规划、VLA 后训练、强化学习与 NMPC 吊运控制，以及无人机自主导航。" name="description">
     <link href="favicon.svg" rel="icon" type="image/svg+xml">
     <link href="style.css?v=20261216" rel="stylesheet">
     <link href="index.html" hreflang="zh-CN" rel="alternate">
@@ -39,6 +39,17 @@
           <h2>研究与项目</h2>
         </div>
         <article class="project">
+          <h3><a href="rei.html">端到端<span class="unit">四旋翼轨迹规划</span></a></h3>
+          <div class="imagebox">
+            <a aria-label="查看 REI 端到端四旋翼轨迹规划" class="cover" href="rei.html"><img alt="四旋翼无人机室外障碍环境飞行实验" loading="eager" src="rei.jpg"></a>
+            <a aria-label="查看实验视频 · 端到端四旋翼轨迹规划" class="play" href="rei.html#demo"></a>
+          </div>
+          <div class="copy">
+            <p>融合深度图像、无人机状态与参考路径，单次网络推理生成四段五次 MINCO 轨迹；通过可微训练与 PPO 微调改善连续重规划的轨迹衔接，并完成 Jetson Orin NX / TensorRT 机载部署及高速实机飞行验证。</p>
+            <a class="more" href="rei.html">了解项目 <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="project">
           <h3><a href="vla.html">面向插头拔插的 <span class="unit">VLA 后训练</span></a></h3>
           <div class="imagebox">
             <a aria-label="查看面向插头拔插的 VLA 后训练" class="cover" href="vla.html"><img alt="Piper X 机械臂夹持两脚插头，从原插座移向目标插座" loading="eager" src="vla.jpg"></a>
@@ -50,14 +61,14 @@
           </div>
         </article>
         <article class="project">
-          <h3><a href="rei.html">端到端<span class="unit">四旋翼轨迹规划</span></a></h3>
+          <h3><a href="rl.html">基于强化学习的<span class="unit">四旋翼无人机吊运控制器</span></a></h3>
           <div class="imagebox">
-            <a aria-label="查看 REI 端到端四旋翼轨迹规划" class="cover" href="rei.html"><img alt="四旋翼无人机室外障碍环境飞行实验" loading="eager" src="rei.jpg"></a>
-            <a aria-label="查看实验视频 · 端到端四旋翼轨迹规划" class="play" href="rei.html#demo"></a>
+            <a aria-label="查看基于强化学习的四旋翼无人机吊运控制器" class="cover" href="rl.html"><img alt="三架四旋翼通过绳索共同吊运绿色负载" loading="lazy" src="rl.jpg"></a>
+            <a aria-label="查看实验视频 · 基于强化学习的四旋翼无人机吊运控制器" class="play" href="rl.html#demo"></a>
           </div>
           <div class="copy">
-            <p>融合深度图像、无人机状态与参考路径，单次网络推理生成四段五次 MINCO 轨迹；通过可微训练与 PPO 微调改善连续重规划的轨迹衔接，并完成 Jetson Orin NX / TensorRT 机载部署及高速实机飞行验证。</p>
-            <a class="more" href="rei.html">了解项目 <span aria-hidden="true">↗</span></a>
+            <p>在 Isaac Lab 中用 PPO 训练基于 GRU 的控制器，无需直接观测负载状态。三架四旋翼共吊 500&nbsp;g 负载，以 2&nbsp;m/s 和 3&nbsp;m/s 飞行时，机体轨迹跟踪 RMSE 分别为 <span class="metric">9.24&nbsp;cm</span> 和 <span class="metric">16.6&nbsp;cm</span>。</p>
+            <a class="more" href="rl.html">了解项目 <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article class="project">

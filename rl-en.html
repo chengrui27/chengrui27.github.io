@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Reinforcement Learning for Quadrotor Load Transport · Cheng Lei</title>
+    <meta content="A PPO-trained recurrent controller for three quadrotors carrying a 500 g suspended load, with simulation calibration and real flight tests at 2 m/s and 3 m/s." name="description">
+    <link href="favicon.svg" rel="icon" type="image/svg+xml">
+    <link href="style.css?v=20261216" rel="stylesheet">
+    <link href="rl.html" hreflang="zh-CN" rel="alternate">
+    <link href="rl-en.html" hreflang="en" rel="alternate">
+  </head>
+  <body class="project-page rl">
+    <header>
+      <nav>
+        <a class="brand" href="index-en.html">Cheng Lei</a>
+        <div class="navlinks">
+          <a href="index-en.html#projects">Projects</a>
+          <a href="index-en.html#about">About / Contact</a>
+          <div aria-label="Language" class="language-switch" role="group">
+            <a href="rl.html" hreflang="zh-CN" lang="zh-CN">中文</a>
+            <span aria-hidden="true">/</span>
+            <a aria-current="page" href="rl-en.html" hreflang="en" lang="en">EN</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <main class="wrap detailpage">
+      <a class="back" href="index-en.html#projects">← Back to all projects</a>
+      <section class="projectintro">
+        <div class="detailhero">
+          <h1>Reinforcement Learning for Quadrotor Load Transport</h1>
+          <p class="lead">Three quadrotors carry a single 500&nbsp;g payload suspended from cables. The controller uses vehicle states and past commands to adapt to disturbances and track a reference trajectory without directly observing the payload.</p>
+        </div>
+        <a aria-label="Experiment Videos" class="media-link" href="#demo">
+          <img alt="Three quadrotors carrying a green payload suspended from cables" class="detailcover" src="rl.jpg">
+          <span aria-hidden="true" class="play"></span>
+        </a>
+      </section>
+      <section class="detailsection role">
+        <h2>Objectives &amp; Role</h2>
+        <div>
+          <p><span class="task-label">Challenge.</span> As the vehicles turn or change speed, the swinging payload changes the forces on each quadrotor. Cable tension can rise abruptly when a cable becomes taut. Differences between modeled and actual thrust make accurate tracking harder.</p>
+          <p><strong>My role.</strong> I designed the recurrent control policy, trained it with PPO, and calibrated the simulator using flight logs. I then deployed the policy and evaluated it in three-quadrotor flight tests.</p>
+        </div>
+      </section>
+      <section class="detailsection flowsection">
+        <h2>System Pipeline</h2>
+        <ol class="flow">
+          <li>Vehicle state, last action and reference</li>
+          <li>GRU</li>
+          <li>Thrust and body-rate commands</li>
+          <li>Flight control</li>
+          <li>State feedback</li>
+        </ol>
+      </section>
+      <section class="detailsection methods">
+        <h2>Algorithms &amp; Implementation</h2>
+        <div>
+          <div class="step">
+            <h3>Adaptive control with a GRU</h3>
+            <p>The policy receives linear and angular velocities, the gravity direction and the previous control command. Relative positions and yaw errors at upcoming reference points describe the desired trajectory. A gated recurrent unit (GRU) captures how the quadrotor responds to past commands. The policy updates collective thrust and body-rate commands at <strong class="metric">100&nbsp;Hz</strong>.</p>
+          </div>
+          <div class="step">
+            <h3>System identification from flight logs</h3>
+            <p>I modeled the PX4 body-rate control loop and motor dynamics in Isaac Lab. I estimated horizontal drag coefficients from one flight log and replayed a separate log to validate the simulated vehicle response.</p>
+          </div>
+          <div class="step">
+            <h3>Sim-to-real transfer</h3>
+            <p>Starting from a policy trained without a payload, I used PPO to fine-tune it in a suspended-load simulation. To improve robustness to modeling errors and delays, I applied domain randomization to thrust gain, vehicle inertia, and observation and control latencies.</p>
+          </div>
+        </div>
+      </section>
+      <section class="detailsection results">
+        <h2>Validation &amp; Results</h2>
+        <div>
+          <p><strong>Simulation.</strong> In suspended-load tests, the fine-tuned policy tracked the reference trajectory more accurately than the original policy trained without a payload.</p>
+          <p><strong>Flight tests.</strong> Three quadrotors shared a single 500&nbsp;g load. The root mean square error (RMSE) in vehicle trajectory tracking was <strong class="metric">9.24&nbsp;cm</strong> at 2&nbsp;m/s with a peak acceleration of 4.63&nbsp;m/s² and <strong class="metric">16.6&nbsp;cm</strong> at 3&nbsp;m/s with a peak acceleration of 8.29&nbsp;m/s².</p>
+        </div>
+      </section>
+      <section class="detailsection video-section" id="demo">
+        <h2>Experiment Videos</h2>
+        <div class="flight-video-list">
+          <figure class="flight-video">
+            <video aria-label="Three quadrotors carrying a shared 500 g load at 2 m/s" controls playsinline poster="rl-2ms.jpg" preload="metadata">
+              <source src="rl-2ms.mp4" type="video/mp4">
+              Your browser does not support video playback. <a href="rl-2ms.mp4">Download the video</a>.
+            </video>
+            <figcaption>Three quadrotors carrying 500&nbsp;g · 2&nbsp;m/s · Vehicle tracking RMSE 9.24&nbsp;cm</figcaption>
+          </figure>
+          <figure class="flight-video">
+            <video aria-label="Three quadrotors carrying a shared 500 g load at 3 m/s" controls playsinline poster="rl-3ms.jpg" preload="metadata">
+              <source src="rl-3ms.mp4" type="video/mp4">
+              Your browser does not support video playback. <a href="rl-3ms.mp4">Download the video</a>.
+            </video>
+            <figcaption>Three quadrotors carrying 500&nbsp;g · 3&nbsp;m/s · Vehicle tracking RMSE 16.6&nbsp;cm</figcaption>
+          </figure>
+        </div>
+      </section>
+      <div class="next">
+        <a href="index-en.html#projects">← All projects</a>
+        <a href="nmpc-en.html">NMPC-Based Planning and Control for Aerial Load Transport →</a>
+      </div>
+    </main>
+    <footer>
+      <div class="wrap footerline">
+        <span>© 2026 Cheng Lei</span>
+        <span>Robotics / Planning / Control</span>
+      </div>
+    </footer>
+  </body>
+</html>

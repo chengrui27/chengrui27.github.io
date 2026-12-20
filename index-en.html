@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta content="width=device-width,initial-scale=1" name="viewport">
     <title>Portfolio · Cheng Lei</title>
-    <meta content="Cheng Lei's robotics projects include VLA post-training for plug insertion, quadrotor trajectory planning, aerial load transport, and autonomous navigation." name="description">
+    <meta content="Cheng Lei’s robotics projects cover quadrotor trajectory planning, VLA post-training, reinforcement learning and NMPC for aerial load transport, and autonomous UAV navigation." name="description">
     <link href="favicon.svg" rel="icon" type="image/svg+xml">
     <link href="style.css?v=20261216" rel="stylesheet">
     <link href="index.html" hreflang="zh-CN" rel="alternate">
@@ -39,6 +39,17 @@
           <h2>Research &amp; Projects</h2>
         </div>
         <article class="project">
+          <h3><a href="rei-en.html">End-to-End Quadrotor Trajectory Planning</a></h3>
+          <div class="imagebox">
+            <a aria-label="View End-to-End Quadrotor Trajectory Planning" class="cover" href="rei-en.html"><img alt="Outdoor quadrotor flight experiment in an obstacle-rich environment" loading="eager" src="rei.jpg"></a>
+            <a aria-label="Watch video · End-to-End Quadrotor Trajectory Planning" class="play" href="rei-en.html#demo"></a>
+          </div>
+          <div class="copy">
+            <p>Fuses depth images, UAV states, and a reference path to generate four quintic MINCO trajectory segments in a single network inference. Differentiable training and PPO fine-tuning improve trajectory transitions during continuous replanning, with onboard deployment using Jetson Orin NX / TensorRT and validation in high-speed flight experiments.</p>
+            <a class="more" href="rei-en.html">View project <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="project">
           <h3><a href="vla-en.html">VLA Post-Training for Plug Removal and Insertion</a></h3>
           <div class="imagebox">
             <a aria-label="View VLA Post-Training for Plug Removal and Insertion" class="cover" href="vla-en.html"><img alt="Piper X holding a two-pin plug between the original and target sockets" loading="eager" src="vla.jpg"></a>
@@ -50,14 +61,14 @@
           </div>
         </article>
         <article class="project">
-          <h3><a href="rei-en.html">End-to-End Quadrotor Trajectory Planning</a></h3>
+          <h3><a href="rl-en.html">Reinforcement Learning for Quadrotor Load Transport</a></h3>
           <div class="imagebox">
-            <a aria-label="View End-to-End Quadrotor Trajectory Planning" class="cover" href="rei-en.html"><img alt="Outdoor quadrotor flight experiment in an obstacle-rich environment" loading="eager" src="rei.jpg"></a>
-            <a aria-label="Watch video · End-to-End Quadrotor Trajectory Planning" class="play" href="rei-en.html#demo"></a>
+            <a aria-label="View Reinforcement Learning for Quadrotor Load Transport" class="cover" href="rl-en.html"><img alt="Three quadrotors carrying a green payload suspended from cables" loading="lazy" src="rl.jpg"></a>
+            <a aria-label="Watch videos · Reinforcement Learning for Quadrotor Load Transport" class="play" href="rl-en.html#demo"></a>
           </div>
           <div class="copy">
-            <p>Fuses depth images, UAV states, and a reference path to generate four quintic MINCO trajectory segments in a single network inference. Differentiable training and PPO fine-tuning improve trajectory transitions during continuous replanning, with onboard deployment using Jetson Orin NX / TensorRT and validation in high-speed flight experiments.</p>
-            <a class="more" href="rei-en.html">View project <span aria-hidden="true">↗</span></a>
+            <p>A GRU policy trained with PPO in Isaac Lab tracks trajectories without directly observing the payload. With three quadrotors sharing a 500&nbsp;g load, vehicle tracking RMSE was <span class="metric">9.24&nbsp;cm</span> at 2&nbsp;m/s and <span class="metric">16.6&nbsp;cm</span> at 3&nbsp;m/s.</p>
+            <a class="more" href="rl-en.html">View project <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article class="project">
